@@ -91,23 +91,32 @@ namespace JwtAuthDotnet9.Services
         }
 
         private string CreateToken(User user)
-        { 
+        {
+            // This method generates a JWT (JSON Web Token) for the given user.
+            // It creates a list of claims, which are pieces of information about the user, such as their username, ID, and role.
             var claims = new List<Claim>
             {
-              new  Claim(ClaimTypes.Name, user.UserName),
-              new  Claim(ClaimTypes.NameIdentifier, user.ID.ToString()),
-              new Claim(ClaimTypes.Role,user.Role)
+              new  Claim(ClaimTypes.Name, user.UserName), // Adds the user's username as a claim.
+              new  Claim(ClaimTypes.NameIdentifier, user.ID.ToString()), // Adds the user's unique ID as a claim.
+              new Claim(ClaimTypes.Role,user.Role) // Adds the user's role as a claim.
             };
+
+            // Retrieves the secret key for signing the token from the configuration file.
             var key = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(configuration.GetValue<string>("Appsettings:Token")!));
-            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha512);
-            var tokendesciptor = new JwtSecurityToken(
-                issuer: configuration.GetValue<string>("Appsettings:Issuer"),
-                audience: configuration.GetValue<string>("Appsettings:Audience"),
-                claims: claims,
-                expires: DateTime.UtcNow.AddDays(1),
-                signingCredentials: creds);
 
+            // Creates signing credentials using the secret key and the HMAC SHA512 algorithm.
+            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha512);
+
+            // Constructs the JWT token descriptor, which includes the issuer, audience, claims, expiration time, and signing credentials.
+            var tokendesciptor = new JwtSecurityToken(
+                issuer: configuration.GetValue<string>("Appsettings:Issuer"), // The token issuer (e.g., your application).
+                audience: configuration.GetValue<string>("Appsettings:Audience"), // The token audience (e.g., your application clients).
+                claims: claims, // The claims associated with the token.
+                expires: DateTime.UtcNow.AddDays(1), // Sets the token expiration time to 1 day from now.
+                signingCredentials: creds); // Includes the signing credentials for token security.
+
+            // Serializes the token descriptor into a JWT string and returns it.
             return new JwtSecurityTokenHandler().WriteToken(tokendesciptor);
         }
 
