@@ -1,0 +1,6 @@
+@JwtAuthDotnet9_HostAddress = http://localhost:5257
+
+GET {{JwtAuthDotnet9_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
