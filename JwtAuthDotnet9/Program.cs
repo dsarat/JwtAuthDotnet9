@@ -46,21 +46,27 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 // Building the application
 var app = builder.Build();
 
+
 // Configuring the HTTP request pipeline
 
 // If the environment is development, enable OpenAPI and Scalar API reference mapping
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi(); // Map OpenAPI endpoints
-    app.MapScalarApiReference(); // Map Scalar API reference endpoints
-}
+//if (app.Environment.IsDevelopment())
+//{
+//    app.MapOpenApi(); // Map OpenAPI endpoints
+//    app.MapScalarApiReference(); // Map Scalar API reference endpoints
+//}
+app.MapOpenApi();
+app.MapScalarApiReference();
 
 // Enabling HTTPS redirection
 app.UseHttpsRedirection();
 
 // Enabling authorization middleware
+//app.UseAuthorization();
+app.UseAuthentication();
 app.UseAuthorization();
-
+//Validating the application running by mapping a simple GET endpoint that returns a success message
+app.MapGet("/", () => "JWT API Running Successfully"); 
 // Mapping controller endpoints
 app.MapControllers();
 
