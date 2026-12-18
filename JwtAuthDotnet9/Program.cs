@@ -66,7 +66,7 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 //Validating the application running by mapping a simple GET endpoint that returns a success message
-app.MapGet("/", () => "JWT API Running Successfully"); 
+app.MapGet("/", () => "JWT API Running Successfully with Git Hub Action setup CI/CD Pipeline"); 
 // Mapping controller endpoints
 app.MapControllers();
 
